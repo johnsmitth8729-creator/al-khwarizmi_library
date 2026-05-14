@@ -1,0 +1,14 @@
+{% extends "layouts/base.html" %}
+{% block title %}Lend a book{% endblock %}
+{% block content %}
+<section class="section">
+  <h1>Lend a book</h1>
+  <form method="post" class="form card">
+    {{ form.hidden_tag() }}
+    <label>{{ form.user_id.label }} {{ form.user_id(class_="input") }}</label>
+    <label>{{ form.book_id.label }} {{ form.book_id(class_="input") }}</label>
+    <label>{{ form.days.label }} {{ form.days(class_="input") }}</label>
+    <button class="btn btn-primary" type="submit">Confirm lending</button>
+  </form>
+</section>
+{% endblock %}

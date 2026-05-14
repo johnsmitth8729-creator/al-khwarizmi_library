@@ -1,0 +1,29 @@
+{% extends "layouts/base.html" %}
+{% block title %}Categories{% endblock %}
+{% block content %}
+<section class="section">
+  <h1>Categories</h1>
+  <form method="post" class="form card">
+    {{ form.hidden_tag() }}
+    <label>{{ form.name.label }} {{ form.name(class_="input") }}</label>
+    <button class="btn btn-primary" type="submit">Add category</button>
+  </form>
+  <table class="table">
+    <thead><tr><th>Name</th><th>Books</th><th></th></tr></thead>
+    <tbody>
+      {% for c in items %}
+        <tr>
+          <td>{{ c.name }}</td>
+          <td>{{ c.books.count() }}</td>
+          <td class="row-end">
+            <form method="post" action="{{ url_for('librarian.category_delete', cid=c.id) }}" onsubmit="return confirm('Delete?')">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+              <button class="link danger" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

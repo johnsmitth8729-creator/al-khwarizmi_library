@@ -1,0 +1,20 @@
+{% extends "layouts/base.html" %}
+{% block title %}Authors{% endblock %}
+{% block content %}
+<section class="section">
+  <h1>Authors</h1>
+  <form method="post" class="form card">
+    {{ form.hidden_tag() }}
+    <label>{{ form.fullname.label }} {{ form.fullname(class_="input") }}</label>
+    <button class="btn btn-primary" type="submit">Add author</button>
+  </form>
+  <table class="table">
+    <thead><tr><th>Name</th><th>Books</th></tr></thead>
+    <tbody>
+      {% for a in items %}
+        <tr><td>{{ a.fullname }}</td><td>{{ a.books.count() }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

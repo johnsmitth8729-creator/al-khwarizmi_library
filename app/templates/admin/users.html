@@ -1,0 +1,35 @@
+{% extends "layouts/base.html" %}
+{% block title %}Users{% endblock %}
+{% block content %}
+<section class="section">
+  <h1>Users</h1>
+  <table class="table">
+    <thead><tr><th>Name</th><th>Username</th><th>Email</th><th>Role</th><th>Joined</th><th></th></tr></thead>
+    <tbody>
+      {% for u in pagination.items %}
+        <tr>
+          <td>{{ u.fullname }}</td>
+          <td>{{ u.username }}</td>
+          <td>{{ u.email }}</td>
+          <td><span class="badge {% if u.role=='admin' %}gold{% elif u.role=='librarian' %}blue{% else %}gray{% endif %}">{{ u.role }}</span></td>
+          <td>{{ u.created_at.strftime('%Y-%m-%d') }}</td>
+          <td class="row-end">
+            <a class="link" href="{{ url_for('admin.user_role', uid=u.id) }}">Role</a>
+            <form method="post" action="{{ url_for('admin.user_delete', uid=u.id) }}" onsubmit="return confirm('Delete user?')" style="display:inline">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+              <button class="link danger" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if pagination.pages > 1 %}
+    <nav class="pagination">
+      {% if pagination.has_prev %}<a href="{{ url_for('admin.users', page=pagination.prev_num) }}">← Prev</a>{% endif %}
+      <span>Page {{ pagination.page }} / {{ pagination.pages }}</span>
+      {% if pagination.has_next %}<a href="{{ url_for('admin.users', page=pagination.next_num) }}">Next →</a>{% endif %}
+    </nav>
+  {% endif %}
+</section>
+{% endblock %}

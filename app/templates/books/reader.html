@@ -1,0 +1,17 @@
+{% extends "layouts/base.html" %}
+{% block title %}Reading: {{ book.title }}{% endblock %}
+{% block content %}
+<section class="reader">
+  <div class="reader-header">
+    <div>
+      <h1>{{ book.title }}</h1>
+      <p class="muted">{{ book.author.fullname if book.author else '' }}</p>
+    </div>
+    <a class="btn btn-ghost" href="{{ url_for('books.detail', book_id=book.id) }}">← Back</a>
+  </div>
+  <div class="reader-frame" oncontextmenu="return false;">
+    <iframe src="{{ url_for('books.pdf', book_id=book.id) }}#toolbar=0&navpanes=0" frameborder="0"></iframe>
+  </div>
+  <p class="muted small">Reading is tracked. Downloading is disabled.</p>
+</section>
+{% endblock %}

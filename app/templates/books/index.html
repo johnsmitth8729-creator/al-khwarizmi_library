@@ -1,0 +1,42 @@
+{% extends "layouts/base.html" %}
+{% block title %}Library — Al-Khwarizmi Smart Library{% endblock %}
+{% block content %}
+<section class="section">
+  <h1>Library</h1>
+  <form class="filters" method="get" action="{{ url_for('books.index') }}">
+    <input type="text" name="q" value="{{ q }}" placeholder="Search..." />
+    <select name="category">
+      <option value="">All categories</option>
+      {% for c in categories %}
+        <option value="{{ c.id }}" {% if category_id == c.id %}selected{% endif %}>{{ c.name }}</option>
+      {% endfor %}
+    </select>
+    <select name="sort">
+      <option value="newest" {% if sort=='newest' %}selected{% endif %}>Newest</option>
+      <option value="popular" {% if sort=='popular' %}selected{% endif %}>Most borrowed</option>
+      <option value="title" {% if sort=='title' %}selected{% endif %}>Title (A-Z)</option>
+    </select>
+    <button class="btn btn-primary" type="submit">Apply</button>
+  </form>
+
+  <div class="grid grid-books">
+    {% for b in pagination.items %}
+      {% include 'books/_card.html' %}
+    {% else %}
+      <p class="muted">No books match your filters.</p>
+    {% endfor %}
+  </div>
+
+  {% if pagination.pages > 1 %}
+    <nav class="pagination">
+      {% if pagination.has_prev %}
+        <a href="{{ url_for('books.index', page=pagination.prev_num, q=q, category=category_id, sort=sort) }}">← Prev</a>
+      {% endif %}
+      <span>Page {{ pagination.page }} of {{ pagination.pages }}</span>
+      {% if pagination.has_next %}
+        <a href="{{ url_for('books.index', page=pagination.next_num, q=q, category=category_id, sort=sort) }}">Next →</a>
+      {% endif %}
+    </nav>
+  {% endif %}
+</section>
+{% endblock %}

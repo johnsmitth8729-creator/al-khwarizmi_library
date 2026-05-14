@@ -1,0 +1,15 @@
+{% extends "layouts/base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<section class="auth-card glass">
+  <h1>Welcome back</h1>
+  <p class="muted">Sign in to access your library.</p>
+  <form method="post" class="form">
+    {{ form.hidden_tag() }}
+    <label>{{ form.email.label }} {{ form.email(class_="input") }}</label>
+    <label>{{ form.password.label }} {{ form.password(class_="input") }}</label>
+    <button class="btn btn-primary block" type="submit">Sign in</button>
+  </form>
+  <p class="muted small center">No account? <a href="{{ url_for('auth.register') }}">Create one</a></p>
+</section>
+{% endblock %}

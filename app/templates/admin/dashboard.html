@@ -1,0 +1,57 @@
+{% extends "layouts/base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<section class="section">
+  <h1>Admin Dashboard</h1>
+  <div class="stats-grid">
+    <div class="stat-card"><span>Users</span><strong>{{ stats.users }}</strong></div>
+    <div class="stat-card"><span>Books</span><strong>{{ stats.books }}</strong></div>
+    <div class="stat-card"><span>Borrowed</span><strong>{{ stats.borrowed }}</strong></div>
+    <div class="stat-card red"><span>Overdue</span><strong>{{ stats.overdue }}</strong></div>
+    <div class="stat-card"><span>New users (7d)</span><strong>{{ stats.new_users_week }}</strong></div>
+    <div class="stat-card"><span>Borrows (7d)</span><strong>{{ stats.borrows_week }}</strong></div>
+  </div>
+  <div class="actions">
+    <a class="btn btn-primary" href="{{ url_for('admin.users') }}">Manage users</a>
+    <a class="btn btn-ghost" href="{{ url_for('admin.activity') }}">Activity log</a>
+    <a class="btn btn-ghost" href="{{ url_for('librarian.dashboard') }}">Librarian tools</a>
+  </div>
+</section>
+
+<section class="section grid-2">
+  <div class="card">
+    <h2>Top borrowed books</h2>
+    <ol class="ranking">
+      {% for b in top_books %}
+        <li><span>{{ b.title }}</span><strong>{{ b.borrow_count }}</strong></li>
+      {% else %}<p class="muted">No data yet.</p>{% endfor %}
+    </ol>
+  </div>
+  <div class="card">
+    <h2>Popular categories</h2>
+    <ol class="ranking">
+      {% for name, total in popular_categories %}
+        <li><span>{{ name }}</span><strong>{{ total }}</strong></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Recent activity</h2>
+  <table class="table">
+    <thead><tr><th>When</th><th>User</th><th>Action</th></tr></thead>
+    <tbody>
+      {% for a in recent_activity %}
+        <tr>
+          <td>{{ a.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+          <td>{{ a.user.fullname if a.user else 'system' }}</td>
+          <td>{{ a.action }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="3" class="muted">No activity.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

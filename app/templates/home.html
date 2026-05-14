@@ -1,0 +1,638 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Al-Khwarizmi Smart Library
+{% endblock %}
+
+{% block head_extra %}
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/home.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+{% endblock %}
+
+{% block content %}
+
+<!-- ========================================= -->
+<!-- HERO SECTION -->
+<!-- ========================================= -->
+
+<section class="hero-modern">
+
+    <!-- GRID -->
+    <div class="hero-grid"></div>
+
+    <!-- PARTICLES -->
+    <div class="hero-particles"></div>
+
+    <!-- FLOATING ICONS -->
+    <div class="floating-icon icon-1">
+        <i class="fas fa-book-open"></i>
+    </div>
+
+    <div class="floating-icon icon-2">
+        <i class="fas fa-brain"></i>
+    </div>
+
+    <div class="floating-icon icon-3">
+        <i class="fas fa-graduation-cap"></i>
+    </div>
+
+    <div class="floating-icon icon-4">
+        <i class="fas fa-microchip"></i>
+    </div>
+
+    <div class="container hero-container">
+
+        <!-- ========================================= -->
+        <!-- LEFT -->
+        <!-- ========================================= -->
+
+        <div class="hero-left">
+
+            <div class="hero-badge">
+
+                <i class="fas fa-sparkles"></i>
+
+                AI Powered University Ecosystem
+
+            </div>
+
+            <h1 class="hero-title">
+
+                The Future of
+
+                <span>
+                    Academic Intelligence
+                </span>
+
+            </h1>
+
+            <p class="hero-description">
+
+                Discover a next-generation digital knowledge ecosystem
+                built for students, researchers, librarians and future innovators.
+
+                Browse thousands of academic resources with AI-powered search,
+                smart analytics and immersive reading experience.
+
+            </p>
+
+            <!-- SEARCH -->
+
+            <form class="hero-search"
+                  action="{{ url_for('books.index') }}"
+                  method="get">
+
+                <div class="search-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+
+                <input type="text"
+                       name="q"
+                       placeholder="Search books, authors, ISBN, categories...">
+
+                <button type="submit"
+                        class="hero-search-btn">
+
+                    Explore Library
+
+                </button>
+
+            </form>
+
+            <!-- BUTTONS -->
+
+            <div class="hero-buttons">
+
+                <a href="{{ url_for('books.index') }}"
+                   class="btn-modern btn-primary-modern">
+
+                    <i class="fas fa-book-open"></i>
+
+                    Browse Books
+
+                </a>
+
+                <a href="#categories"
+                   class="btn-modern btn-glass">
+
+                    <i class="fas fa-layer-group"></i>
+
+                    Explore Categories
+
+                </a>
+
+            </div>
+
+            <!-- STATS -->
+
+            <div class="hero-stats-modern">
+
+                <div class="hero-stat-card">
+
+                    <h2>{{ stats.books }}</h2>
+
+                    <span>Books</span>
+
+                </div>
+
+                <div class="hero-stat-card">
+
+                    <h2>{{ stats.users }}</h2>
+
+                    <span>Students</span>
+
+                </div>
+
+                <div class="hero-stat-card">
+
+                    <h2>{{ stats.borrows }}</h2>
+
+                    <span>Borrows</span>
+
+                </div>
+
+                <div class="hero-stat-card">
+
+                    <h2>{{ stats.categories }}</h2>
+
+                    <span>Categories</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ========================================= -->
+        <!-- RIGHT -->
+        <!-- ========================================= -->
+
+        <div class="hero-right">
+
+            <!-- DASHBOARD -->
+
+            <div class="dashboard-preview">
+
+                <div class="dashboard-top">
+
+                    <div class="dashboard-dots">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+                    <div class="dashboard-title">
+
+                        Smart Analytics
+
+                    </div>
+
+                </div>
+
+                <!-- CHART -->
+
+                <div class="mini-chart">
+
+                    <div class="chart-line"></div>
+
+                </div>
+
+                <!-- MINI CARDS -->
+
+                <div class="dashboard-mini-cards">
+
+                    <div class="mini-card">
+
+                        <i class="fas fa-book"></i>
+
+                        <div>
+
+                            <strong>12,540+</strong>
+
+                            <span>Books</span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mini-card">
+
+                        <i class="fas fa-users"></i>
+
+                        <div>
+
+                            <strong>4,200+</strong>
+
+                            <span>Students</span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mini-card">
+
+                        <i class="fas fa-chart-line"></i>
+
+                        <div>
+
+                            <strong>98%</strong>
+
+                            <span>Activity</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- FLOATING BOOK -->
+
+            <div class="floating-book-card">
+
+                <div class="book-cover-modern">
+
+                    <img src="{{ url_for('static', filename='images/book-demo.jpg') }}"
+                         alt="Book">
+
+                </div>
+
+                <div class="floating-book-content">
+
+                    <span>
+                        Trending Book
+                    </span>
+
+                    <h3>
+
+                        Artificial Intelligence
+                        and Modern Technologies
+
+                    </h3>
+
+                    <div class="book-rating-modern">
+
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================= -->
+<!-- POPULAR BOOKS -->
+<!-- ========================================= -->
+
+<section class="modern-section">
+
+    <div class="container">
+
+        <div class="section-top">
+
+            <div>
+
+                <span class="section-badge">
+                    Popular Collection
+                </span>
+
+                <h2 class="section-title">
+
+                    Trending Academic Resources
+
+                </h2>
+
+            </div>
+
+            <a href="{{ url_for('books.index', sort='popular') }}"
+               class="section-link">
+
+                View All
+
+                <i class="fas fa-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+        <div class="modern-books-grid">
+
+            {% for b in popular %}
+
+                {% include 'books/_card.html' %}
+
+            {% else %}
+
+                <div class="empty-state">
+
+                    <i class="fas fa-book-open"></i>
+
+                    <p>No books available yet.</p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================= -->
+<!-- AI FEATURES -->
+<!-- ========================================= -->
+
+<section class="ai-features-section">
+
+    <div class="container">
+
+        <div class="ai-header">
+
+            <span class="section-badge">
+                Smart Ecosystem
+            </span>
+
+            <h2 class="section-title">
+
+                Built for the Future of Learning
+
+            </h2>
+
+        </div>
+
+        <div class="ai-grid">
+
+            <!-- CARD -->
+
+            <div class="ai-card">
+
+                <div class="ai-icon">
+
+                    <i class="fas fa-brain"></i>
+
+                </div>
+
+                <h3>
+
+                    AI Recommendations
+
+                </h3>
+
+                <p>
+
+                    Personalized book recommendations
+                    based on academic interests,
+                    research activity and reading patterns.
+
+                </p>
+
+            </div>
+
+            <!-- CARD -->
+
+            <div class="ai-card">
+
+                <div class="ai-icon">
+
+                    <i class="fas fa-chart-line"></i>
+
+                </div>
+
+                <h3>
+
+                    Smart Analytics
+
+                </h3>
+
+                <p>
+
+                    Advanced analytics system for monitoring
+                    reading activity, student engagement
+                    and academic growth.
+
+                </p>
+
+            </div>
+
+            <!-- CARD -->
+
+            <div class="ai-card">
+
+                <div class="ai-icon">
+
+                    <i class="fas fa-shield-alt"></i>
+
+                </div>
+
+                <h3>
+
+                    Secure Reading
+
+                </h3>
+
+                <p>
+
+                    Modern protected digital reading
+                    infrastructure with secure access
+                    and premium user experience.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================= -->
+<!-- CATEGORIES -->
+<!-- ========================================= -->
+
+<section class="modern-section"
+         id="categories">
+
+    <div class="container">
+
+        <div class="section-top">
+
+            <div>
+
+                <span class="section-badge">
+
+                    Knowledge Areas
+
+                </span>
+
+                <h2 class="section-title">
+
+                    Explore Categories
+
+                </h2>
+
+            </div>
+
+        </div>
+
+        <div class="modern-categories">
+
+            {% for c in categories %}
+
+                <a href="{{ url_for('books.index', category=c.id) }}"
+                   class="modern-category-card">
+
+                    <div class="category-icon">
+
+                        <i class="fas fa-book"></i>
+
+                    </div>
+
+                    <span>
+
+                        {{ c.name }}
+
+                    </span>
+
+                </a>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================= -->
+<!-- NEWEST BOOKS -->
+<!-- ========================================= -->
+
+<section class="modern-section">
+
+    <div class="container">
+
+        <div class="section-top">
+
+            <div>
+
+                <span class="section-badge">
+
+                    Latest Collection
+
+                </span>
+
+                <h2 class="section-title">
+
+                    Newly Added Books
+
+                </h2>
+
+            </div>
+
+            <a href="{{ url_for('books.index') }}"
+               class="section-link">
+
+                Browse Library
+
+                <i class="fas fa-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+        <div class="modern-books-grid">
+
+            {% for b in newest %}
+
+                {% include 'books/_card.html' %}
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================= -->
+<!-- CTA -->
+<!-- ========================================= -->
+
+<section class="cta-modern">
+
+    <div class="container">
+
+        <div class="cta-content">
+
+            <span class="section-badge">
+
+                Join The Future
+
+            </span>
+
+            <h2>
+
+                Empower Your Academic Journey
+
+            </h2>
+
+            <p>
+
+                Join thousands of students,
+                researchers and librarians
+                using the next generation
+                digital university ecosystem.
+
+            </p>
+
+            <div class="cta-buttons">
+
+                <a href="{{ url_for('auth.register') }}"
+                   class="btn-modern btn-primary-modern">
+
+                    Get Started
+
+                </a>
+
+                <a href="{{ url_for('books.index') }}"
+                   class="btn-modern btn-glass">
+
+                    Explore Books
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+
+{% endblock %}

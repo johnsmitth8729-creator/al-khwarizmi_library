@@ -1,0 +1,26 @@
+{% extends "layouts/base.html" %}
+{% block title %}{{ 'New book' if mode=='new' else 'Edit book' }}{% endblock %}
+{% block content %}
+<section class="section">
+  <h1>{{ 'Add book' if mode=='new' else 'Edit book' }}</h1>
+  <form method="post" enctype="multipart/form-data" class="form card">
+    {{ form.hidden_tag() }}
+    <label>{{ form.title.label }} {{ form.title(class_="input") }}</label>
+    <div class="grid-2">
+      <label>{{ form.nn_number.label }} {{ form.nn_number(class_="input") }}</label>
+      <label>{{ form.isbn.label }} {{ form.isbn(class_="input") }}</label>
+    </div>
+    <div class="grid-2">
+      <label>{{ form.category_id.label }} {{ form.category_id(class_="input") }}</label>
+      <label>{{ form.author_id.label }} {{ form.author_id(class_="input") }}</label>
+    </div>
+    <label>{{ form.quantity.label }} {{ form.quantity(class_="input") }}</label>
+    <label>{{ form.description.label }} {{ form.description(class_="input", rows=4) }}</label>
+    <div class="grid-2">
+      <label>{{ form.cover_image.label }} {{ form.cover_image() }}</label>
+      <label>{{ form.pdf_file.label }} {{ form.pdf_file() }}</label>
+    </div>
+    <button class="btn btn-primary" type="submit">Save</button>
+  </form>
+</section>
+{% endblock %}

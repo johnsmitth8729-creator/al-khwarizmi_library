@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}
+        Al-Khwarizmi Smart Library
+        {% endblock %}
+    </title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block head_extra %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- ========================= -->
+    <!-- Navbar -->
+    <!-- ========================= -->
+
+    <header class="navbar">
+
+        <div class="container nav-inner">
+
+            <!-- Logo -->
+            <a href="{{ url_for('main.home') }}" class="logo">
+
+                <img src="{{ url_for('static', filename='images/logo.png') }}"
+                    alt="Al-Khwarizmi University">
+
+                <div class="logo-text">
+                    <span class="logo-title">Al-Khwarizmi</span>
+                    <span class="logo-subtitle">Smart Library</span>
+                </div>
+
+            </a>
+
+            <!-- Mobile Button -->
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <!-- Navigation -->
+            <nav class="nav-links" id="mobileMenu">
+
+                <a href="{{ url_for('main.home') }}">
+                    Home
+                </a>
+
+                <a href="{{ url_for('books.index') }}">
+                    Library
+                </a>
+
+                {% if current_user.is_authenticated %}
+
+                    <a href="{{ url_for('user.dashboard') }}">
+                        My Books
+                    </a>
+
+                    {% if current_user.is_librarian or current_user.is_admin %}
+                        <a href="{{ url_for('librarian.dashboard') }}">
+                            Librarian
+                        </a>
+                    {% endif %}
+
+                    {% if current_user.is_admin %}
+                        <a href="{{ url_for('admin.dashboard') }}">
+                            Admin
+                        </a>
+                    {% endif %}
+
+                {% endif %}
+
+            </nav>
+
+            <!-- Actions -->
+            <div class="nav-actions">
+
+                {% if current_user.is_authenticated %}
+
+                    <span class="hello">
+                        Hi, {{ current_user.fullname.split()[0] }}
+                    </span>
+
+                    <a class="btn btn-ghost"
+                        href="{{ url_for('auth.logout') }}">
+
+                        Logout
+                    </a>
+
+                {% else %}
+
+                    <a class="btn btn-ghost"
+                        href="{{ url_for('auth.login') }}">
+
+                        Sign in
+                    </a>
+
+                    <a class="btn btn-gold"
+                        href="{{ url_for('auth.register') }}">
+
+                        Get started
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- ========================= -->
+    <!-- Main Content -->
+    <!-- ========================= -->
+
+    <main class="page">
+
+        <div class="container">
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+
+                {% if messages %}
+
+                    <div class="flashes">
+
+                        {% for cat, msg in messages %}
+
+                            <div class="flash flash-{{ cat }}">
+                                {{ msg }}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            {% endwith %}
+
+            <!-- Page Content -->
+            {% block content %}
+            {% endblock %}
+
+        </div>
+
+    </main>
+
+    <!-- ========================= -->
+    <!-- Footer -->
+    <!-- ========================= -->
+
+    <footer class="footer">
+
+        <div class="container footer-inner">
+
+            <div>
+
+                <strong>
+                    Al-Khwarizmi University
+                </strong>
+
+                <p>
+                    Smart Library Platform — built for students,
+                    librarians and faculty.
+                </p>
+
+            </div>
+
+            <div class="muted">
+
+                © {{ now.year }}
+                Al-Khwarizmi University.
+                All rights reserved.
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- ========================= -->
+    <!-- Scripts -->
+    <!-- ========================= -->
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    <script>
+
+        const mobileBtn =
+            document.getElementById("mobileMenuBtn");
+
+        const mobileMenu =
+            document.getElementById("mobileMenu");
+
+        if (mobileBtn) {
+
+            mobileBtn.addEventListener("click", () => {
+
+                mobileMenu.classList.toggle("active");
+
+            });
+
+        }
+
+    </script>
+
+    {% block scripts %}
+    {% endblock %}
+
+</body>
+
+</html>

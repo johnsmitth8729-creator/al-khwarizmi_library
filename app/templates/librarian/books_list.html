@@ -1,0 +1,38 @@
+{% extends "layouts/base.html" %}
+{% block title %}Books — Librarian{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="row-between">
+    <h1>Books</h1>
+    <a class="btn btn-primary" href="{{ url_for('librarian.book_new') }}">+ New book</a>
+  </div>
+  <table class="table">
+    <thead><tr><th>Title</th><th>Author</th><th>Category</th><th>Stock</th><th>Borrows</th><th></th></tr></thead>
+    <tbody>
+      {% for b in pagination.items %}
+        <tr>
+          <td><a href="{{ url_for('books.detail', book_id=b.id) }}">{{ b.title }}</a></td>
+          <td>{{ b.author.fullname if b.author else '—' }}</td>
+          <td>{{ b.category.name if b.category else '—' }}</td>
+          <td>{{ b.available_quantity }}/{{ b.quantity }}</td>
+          <td>{{ b.borrow_count }}</td>
+          <td class="row-end">
+            <a class="link" href="{{ url_for('librarian.book_edit', book_id=b.id) }}">Edit</a>
+            <form method="post" action="{{ url_for('librarian.book_delete', book_id=b.id) }}" onsubmit="return confirm('Delete this book?')" style="display:inline">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+              <button class="link danger" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if pagination.pages > 1 %}
+    <nav class="pagination">
+      {% if pagination.has_prev %}<a href="{{ url_for('librarian.books_list', page=pagination.prev_num) }}">← Prev</a>{% endif %}
+      <span>Page {{ pagination.page }} / {{ pagination.pages }}</span>
+      {% if pagination.has_next %}<a href="{{ url_for('librarian.books_list', page=pagination.next_num) }}">Next →</a>{% endif %}
+    </nav>
+  {% endif %}
+</section>
+{% endblock %}

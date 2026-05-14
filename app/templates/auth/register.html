@@ -1,0 +1,18 @@
+{% extends "layouts/base.html" %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<section class="auth-card glass">
+  <h1>Create your account</h1>
+  <p class="muted">Join Al-Khwarizmi Smart Library.</p>
+  <form method="post" class="form">
+    {{ form.hidden_tag() }}
+    <label>{{ form.fullname.label }} {{ form.fullname(class_="input") }}</label>
+    <label>{{ form.username.label }} {{ form.username(class_="input") }}</label>
+    <label>{{ form.email.label }} {{ form.email(class_="input") }}</label>
+    <label>{{ form.password.label }} {{ form.password(class_="input") }}</label>
+    <label>{{ form.confirm.label }} {{ form.confirm(class_="input") }}</label>
+    <button class="btn btn-gold block" type="submit">Create account</button>
+  </form>
+  <p class="muted small center">Already a member? <a href="{{ url_for('auth.login') }}">Sign in</a></p>
+</section>
+{% endblock %}

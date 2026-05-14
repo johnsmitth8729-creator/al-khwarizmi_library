@@ -1,0 +1,65 @@
+{% extends "layouts/base.html" %}
+{% block title %}My Dashboard{% endblock %}
+{% block content %}
+<section class="section">
+  <h1>My Library</h1>
+  <p class="muted">Your active borrows, favorites and history.</p>
+</section>
+
+<section class="section">
+  <h2>Currently borrowed</h2>
+  {% if active %}
+  <table class="table">
+    <thead><tr><th>Book</th><th>Borrowed</th><th>Return by</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for b in active %}
+      <tr>
+        <td><a href="{{ url_for('books.detail', book_id=b.book.id) }}">{{ b.book.title }}</a></td>
+        <td>{{ b.borrowed_at.strftime('%Y-%m-%d') }}</td>
+        <td>{{ b.return_date.strftime('%Y-%m-%d') }}</td>
+        <td>{% if b.is_overdue %}<span class="badge red">Overdue</span>{% else %}<span class="badge green">Active</span>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="muted">No active borrows.</p>{% endif %}
+</section>
+
+<section class="section">
+  <h2>Favorites</h2>
+  <div class="grid grid-books">
+    {% for f in favorites %}
+      {% set b = f.book %}
+      {% include 'books/_card.html' %}
+    {% else %}
+      <p class="muted">No favorites yet.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <h2>Recommended</h2>
+  <div class="grid grid-books">
+    {% for b in recommendations %}{% include 'books/_card.html' %}{% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <h2>History</h2>
+  {% if history %}
+  <table class="table">
+    <thead><tr><th>Book</th><th>Borrowed</th><th>Returned</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for h in history %}
+      <tr>
+        <td>{{ h.book.title }}</td>
+        <td>{{ h.borrowed_at.strftime('%Y-%m-%d') }}</td>
+        <td>{{ h.returned_at.strftime('%Y-%m-%d') if h.returned_at else '—' }}</td>
+        <td>{{ h.status }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="muted">No history.</p>{% endif %}
+</section>
+{% endblock %}

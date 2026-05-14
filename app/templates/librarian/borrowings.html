@@ -1,0 +1,44 @@
+{% extends "layouts/base.html" %}
+{% block title %}Borrowings{% endblock %}
+{% block content %}
+<section class="section">
+  <h1>All borrowings</h1>
+  <table class="table">
+    <thead><tr><th>User</th><th>Book</th><th>Borrowed</th><th>Due</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+      {% for b in pagination.items %}
+        <tr>
+          <td>{{ b.user.fullname }}</td>
+          <td>{{ b.book.title }}</td>
+          <td>{{ b.borrowed_at.strftime('%Y-%m-%d') }}</td>
+          <td>{{ b.return_date.strftime('%Y-%m-%d') }}</td>
+          <td>
+            {% if b.status == 'returned' %}
+              <span class="badge green">Returned</span>
+            {% elif b.return_date < now %}
+              <span class="badge red">Overdue</span>
+            {% else %}
+              <span class="badge blue">Borrowed</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if b.status != 'returned' %}
+              <form method="post" action="{{ url_for('librarian.borrowing_return', bid=b.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                <button class="link" type="submit">Mark returned</button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% if pagination.pages > 1 %}
+    <nav class="pagination">
+      {% if pagination.has_prev %}<a href="{{ url_for('librarian.borrowings', page=pagination.prev_num) }}">← Prev</a>{% endif %}
+      <span>Page {{ pagination.page }} / {{ pagination.pages }}</span>
+      {% if pagination.has_next %}<a href="{{ url_for('librarian.borrowings', page=pagination.next_num) }}">Next →</a>{% endif %}
+    </nav>
+  {% endif %}
+</section>
+{% endblock %}
